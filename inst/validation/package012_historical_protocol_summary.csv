@@ -1,0 +1,4 @@
+protocol,matched_cells,tasks,median_absolute_change_pp,mean_absolute_change_pp,within_run_range_fraction
+DeepCC task-specific legacy classifiers,180,6,1.0069124423963154,3.176329774577068,0.7388888888888889
+separate nested-preprocessing engine,630,6,4.426914622552788,5.975658217005681,0.8238095238095238
+shared helper family; archived split/model provenance varies,1701,49,0.8131868131867864,2.107191887216441,0.8436213991769548

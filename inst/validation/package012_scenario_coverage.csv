@@ -1,0 +1,82 @@
+analysis,study_id,primary_inclusion,validation_tasks,coverage_status,completed_configurations,explanation
+PDAC,pdac,True,PDAC,prepared for paired replay,30,
+TB251,tb,True,TB251,prepared for paired replay,270,
+LIONHEART,lion,True,LIONHEART,prepared for paired replay,30,
+Gou,gou,True,Gou,prepared for paired replay,30,
+JAMA_s1,jama,True,JAMA_s1;JAMA_s1_updated,prepared for paired replay,60,
+JAMA_s2,jama,True,JAMA_s2,prepared for paired replay,30,
+JAMA_s1_panel,jama,False,JAMA_s1_panel,prepared for paired replay,30,
+JAMA_s2_panel,jama,False,JAMA_s2_panel,prepared for paired replay,30,
+Development_ESCC,development,True,Development_ESCC,prepared for paired replay,30,
+Yokoi_s1,yokoi,True,Yokoi_s1,prepared for paired replay,120,
+Yokoi_s2,yokoi,True,Yokoi_s2,prepared for paired replay,30,
+Yokoi_s3,yokoi,True,Yokoi_s3,prepared for paired replay,30,
+Yokoi_s1_panel,yokoi,False,Yokoi_s1_panel,prepared for paired replay,30,
+Yokoi_s2_panel,yokoi,False,Yokoi_s2_panel,prepared for paired replay,30,
+Yokoi_s3_panel,yokoi,False,Yokoi_s3_panel,prepared for paired replay,30,
+Large_scale_prostate,large,True,Large_scale_prostate,prepared for paired replay,30,
+Application_repaired,application,False,Application_repaired,prepared for paired replay,129,
+Machine_breast,machine,False,Machine_breast,prepared for paired replay,30,
+BRCA_current,brca,True,BRCA_current,prepared for paired replay,30,
+TCGA_KIRC_KIRP_miRNA,kidney,True,TCGA_KIRC_KIRP_miRNA,prepared for paired replay,120,
+TCGA_KIRC_KIRP_mRNA,kidney,True,TCGA_KIRC_KIRP_mRNA,prepared for paired replay,30,
+TCGA_LUAD_LUSC_mRNA,lung_tcga,True,TCGA_LUAD_LUSC_mRNA,prepared for paired replay,30,
+TCGA_LUAD_LUSC_miRNA,lung_tcga,True,TCGA_LUAD_LUSC_miRNA,prepared for paired replay,30,
+Guinney_related,guinney,True,Guinney_related,prepared for paired replay,30,
+Colon_ICR,colon,True,Colon_ICR,prepared for paired replay,30,
+MESA_main,mesa,True,MESA_main,prepared for paired replay,30,
+Platelet,platelet,True,Platelet,prepared for paired replay,30,
+UniD_IDH,unid,True,UniD_IDH,prepared for paired replay,30,
+UniD_ATRX,unid,True,UniD_ATRX,prepared for paired replay,30,
+UniD_TERTp,unid,True,UniD_TERTp,prepared for paired replay,30,
+UniD_chr1p19q,unid,True,UniD_chr1p19q,prepared for paired replay,30,
+DIAMOND,diamond,True,DIAMOND,prepared for paired replay,30,
+iCCA_PAAD,icca,True,iCCA_PAAD,prepared for paired replay,30,
+Medina_DELFI_Pro,medina,True,Medina_DELFI_Pro,prepared for paired replay,30,
+TB_legacy_v1,tb,False,TB_legacy_v1,prepared for paired replay,30,
+TB_legacy_v2,tb,False,TB_legacy_v2,prepared for paired replay,30,
+TB_legacy_v3,tb,False,TB_legacy_v3,prepared for paired replay,30,
+MESA_sensitivity,mesa,False,MESA_sensitivity,prepared for paired replay,30,
+Gou_ComBat,gou,False,Gou_ComBat,prepared for paired replay,30,
+TCGA_KIRC_KIRP_ComBat,kidney,False,TCGA_KIRC_KIRP_ComBat,prepared for paired replay,30,
+TCGA_LUAD_LUSC_ComBat,lung_tcga,False,TCGA_LUAD_LUSC_ComBat,prepared for paired replay,30,
+BRCA_future_2014_early_only_train_n223,brca,False,BRCA_future_2014_early_only_train_n223,prepared for paired replay,6,
+BRCA_future_2014_legacy_balanced,brca,False,BRCA_future_2014_legacy_balanced,prepared for paired replay,6,
+JAMA_s1_ComBat,jama,False,JAMA_s1_ComBat,prepared for paired replay,30,
+JAMA_s2_ComBat,jama,False,JAMA_s2_ComBat,prepared for paired replay,30,
+JAMA_s1_15mirna_ComBat,jama,False,JAMA_s1_15mirna_ComBat,prepared for paired replay,30,
+JAMA_s2_14mirna_ComBat,jama,False,JAMA_s2_14mirna_ComBat,prepared for paired replay,30,
+Staaf_Lum,staaf,True,Staaf_Lum,prepared for paired replay,30,
+Staaf_ROR,staaf,True,Staaf_ROR,prepared for paired replay,30,
+Afour_top100,afour,True,Afour_top100,prepared for paired replay,30,
+Afour_panel,afour,False,Afour_panel,prepared for paired replay,30,
+Application_historical_audit,application,False,Application_repaired,repaired branch tested,129,Old equal-size indexing error emptied a group. Historical invalid design retained as audit only.
+Benelazar_historical_100_balanced,benelazar,False,Benelazar_reconstructed,prepared for paired replay,30,
+Benelazar_historical_10_balanced,benelazar,False,Benelazar_reconstructed,"same cohort, reconstructed branch tested",30,Historical split identities absent; a fresh balanced branch tests the local cohort. Older repetition/balancing branches are not independent datasets.
+Benelazar_historical_10_unbalanced,benelazar,False,Benelazar_reconstructed,"same cohort, reconstructed branch tested",30,Historical split identities absent; a fresh balanced branch tests the local cohort. Older repetition/balancing branches are not independent datasets.
+Renwick_historical_100_balanced,renwick,False,Renwick_log_reconstructed,prepared for paired replay,30,
+Renwick_historical_10_balanced,renwick,False,Renwick_log_reconstructed,"same cohort, reconstructed branch tested",30,Historical split/group identities unavailable; reconstructed log branch and supplied count branch tested separately.
+Renwick_historical_10_unbalanced,renwick,False,Renwick_log_reconstructed,"same cohort, reconstructed branch tested",30,Historical split/group identities unavailable; reconstructed log branch and supplied count branch tested separately.
+DeepCC_TCGA_GSE13067_historical,deepcc,False,DeepCC_TCGA_GSE13067_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+DeepCC_TCGA_GSE13294_historical,deepcc,False,DeepCC_TCGA_GSE13294_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+DeepCC_TCGA_GSE14333_historical,deepcc,False,DeepCC_TCGA_GSE14333_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+DeepCC_TCGA_GSE17536_historical,deepcc,False,DeepCC_TCGA_GSE17536_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+DeepCC_GSE13067_GSE13294_historical,deepcc,False,DeepCC_GSE13067_GSE13294_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+DeepCC_GSE14333_GSE17536_historical,deepcc,False,DeepCC_GSE14333_GSE17536_repaired,repaired branch tested,30,"Historical split and sample-label issues retained in audit; repaired cohort tested, not numerical reproduction of invalid historical design."
+Renwick_counts_20,renwick,True,Renwick_counts_20,prepared for paired replay,240,
+GeneLLM_published15_20,genellm,True,GeneLLM_published15_20,prepared for paired replay,30,
+DeepCC_TCGA_GSE13067_repaired,deepcc,True,DeepCC_TCGA_GSE13067_repaired,prepared for paired replay,30,
+DeepCC_TCGA_GSE13294_repaired,deepcc,True,DeepCC_TCGA_GSE13294_repaired,prepared for paired replay,30,
+DeepCC_TCGA_GSE14333_repaired,deepcc,True,DeepCC_TCGA_GSE14333_repaired,prepared for paired replay,30,
+DeepCC_TCGA_GSE17536_repaired,deepcc,True,DeepCC_TCGA_GSE17536_repaired,prepared for paired replay,30,
+DeepCC_GSE13067_GSE13294_repaired,deepcc,True,DeepCC_GSE13067_GSE13294_repaired,prepared for paired replay,30,
+DeepCC_GSE14333_GSE17536_repaired,deepcc,True,DeepCC_GSE14333_GSE17536_repaired,prepared for paired replay,30,
+Rectal_GSE87211_107_20,rectal_response,True,Rectal_GSE87211_107_20,prepared for paired replay,30,
+No01_Fragmentomics,epite_fragmentomics,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.
+No02_ME_CFS,gardella_mecfs,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.
+No03_Respiratory_infection,afour,False,Afour_top100;Afour_panel,report-only scenario not replayable,60,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario. The local Afour cohort is tested under its documented alternative scenario.
+No04_LINE1,diamond,False,DIAMOND,report-only scenario not replayable,30,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario. The local DIAMOND cohort is tested under its documented alternative scenario.
+No06_Liver_fragmentomics,foda_liver,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.
+No07_Platelet_RNA,cancer_cell_platelet,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.
+No09_Preeclampsia,preeclampsia_nature,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.
+No12_LABS,labs,False,,report-only scenario not replayable,0,Uploaded report contains metrics but lacks complete local expression inputs and source/split crosswalk for this exact scenario.

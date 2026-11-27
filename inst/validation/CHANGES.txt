@@ -1,0 +1,81 @@
+SSV 0.1.2: user-defined source groups and broader validation
+
+Added ssv_batch for a named metadata variable or user-specified control features.
+Sample IDs determine metadata alignment. Control grouping supports k-means and
+hierarchical clustering, with explicit transformation, scaling and group count.
+The selected controls and construction settings are retained with results.
+Inferred groups are source proxies; the function does not certify technical
+batches and does not use outcome labels. It defines an SSV evaluation design,
+not a model for assigning future samples to a batch.
+
+The 45 existing fitting, normalization, splitting and summary functions are
+unchanged from 0.1.1. Two interface functions retain the new provenance field.
+No classifier defaults or normalization formulas changed. Expanded validation
+uses all locally runnable tasks, with identical inputs and seeds in the package
+and final shared helper. Historical task-specific engines are compared separately
+and are not treated as exact-output targets for the shared-helper defaults.
+
+SSV 0.1.1: readability review
+
+Shortened function documentation and README; expanded long statements and
+standardized indentation in the public interface. The original experiment-loop
+layout is retained. Function
+names, arguments, defaults and computational expressions are unchanged from
+0.1.0. Parsed-expression comparisons are saved with the analysis. A separate
+real-data replay covers all six classifiers, three tasks, two source fractions
+and two normalizations per task.
+
+SSV 0.1.0: source lineage and deliberate changes
+
+Foundation: the uploaded codex prompt/SSV summary.R. The final original
+SSV_workflow_standalone/R/SSV summary.R supplies the expanded SSV loop, saved-plan
+support, prediction/feature records and established portability fixes. No source
+from Jian's dependency was copied into this package. Source hashes are in SOURCES.csv.
+
+Method defaults retained:
+source-label partitioning; source-group balancing; complementary sampling counts;
+repeat+2024 split seeds and original model-seed/RNG coupling; KNN 5x3 CV/grid9;
+LASSO lambda.1se; PAM largest minimum-error threshold; radial SVM defaults;
+RF five random candidates/500 trees; XGB weights1/5/9,100 rounds,20-round stopping;
+automatic TMM reference; count versus continuous normalization branches;
+optional final-helper mean-log2 feature ranking and training-only imputation.
+
+Necessary repairs:
+1. Equal-sized groups no longer become empty through negative integer(0) indexing.
+2. Matrix dimensions survive single-column train/test normalization.
+3. Quantile targets handle tied values through preprocessCore's target mapper.
+   tie_method='legacy' exactly exposes the uploaded fractional-rank indexing.
+4. XGBoost uses xgb.train with an explicit DMatrix, named evaluation_log fields,
+   bounded threads and correct class decoding. The uploaded unused prediction
+   helper referred to undefined pred_class/mc variables; those are now defined.
+5. External error is direct label disagreement. A diagonal of an incomplete
+   contingency table can be wrong for single-class predictions.
+6. Optional PAM gene-list errors are reported as text, not re-signalled as error
+   conditions to an outer handler. Thresholds and class-prior models are unchanged.
+7. DESeq size factors use design=~1 and preserve sample IDs. The size-factor
+   formula is unchanged and no longer requires test outcomes for construction.
+8. VSN output is divided by log(2), mathematically equal to log2(exp(output))
+   without the avoidable exponential overflow.
+9. Default plots show raw error and use explicit normalization fields; no prefix
+   regex can pool TMM with TMM.frozen or QN with QN.frozen. Folded error is opt-in.
+10. Input IDs, labels, assay/method compatibility and infeasible training sizes
+    are validated. KNN rejects grids exceeding inner training size rather than
+    silently evaluating only part of the requested grid. Failed fits can be
+    recorded explicitly; no failed fit is treated as zero error.
+
+Packaging changes: namespace-qualified method calls; lazy method dependencies;
+no library calls, hard-coded paths, global times variable or mandatory output
+files; one thread per fit by default. Explicit saved splits are a paired protocol
+and do not reproduce the original automatic sampler's later RNG coupling.
+
+Validation compares all six methods and all applicable normalizations on three
+real tasks, two repetitions and five fractions. Comparison to the final original
+standalone uses its existing tie-aware mapping. Uploaded-helper compatibility is
+checked separately with legacy ties. The original optional PAM annotation reporter
+is repaired in the validation adapter only, with unchanged prediction regression
+evidence. All other original inputs/results remain intact.
+
+Scope: outer-training preprocessing is retained. This is not a claim that global
+upstream panels, original inferred groups, donor identity or all inner-CV
+preprocessing are prospective or leakage-free. Inferred groups are provided by
+the caller. Public authorship and a redistribution license remain unassigned.

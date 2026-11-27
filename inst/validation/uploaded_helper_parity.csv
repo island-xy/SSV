@@ -1,0 +1,4 @@
+analysis,model,configurations,max_error_difference,tie_method,automatic_rng_coupling
+Yokoi_s1,knn,16,3.98986399474666e-17,legacy,TRUE
+Yokoi_s1,lasso,16,3.81639164714898e-17,legacy,TRUE
+Yokoi_s1,svm,16,4.5102810375397e-17,legacy,TRUE

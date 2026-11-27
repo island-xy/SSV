@@ -1,0 +1,63 @@
+---
+title: "An SSV experiment"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{An SSV experiment}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>", message=FALSE, warning=FALSE,
+  eval=requireNamespace('caret',quietly=TRUE) && requireNamespace('e1071',quietly=TRUE) && requireNamespace('preprocessCore',quietly=TRUE) && requireNamespace('ggplot2',quietly=TRUE))
+```
+
+The input matrix has features in rows and samples in columns. Named class and
+source vectors are aligned by sample ID. Here the second class level is the
+positive class used for prediction scores.
+
+```{r input}
+library(SSV)
+set.seed(41)
+x <- matrix(rnorm(60*120,6),60,120,
+            dimnames=list(paste0('g',1:60),paste0('s',1:120)))
+y <- factor(rep(c('control','case'),60),levels=c('control','case'))
+batch <- rep(c('A','B'),each=60)
+x[1:8,y=='case'] <- x[1:8,y=='case']+1.5
+x[20:40,batch=='B'] <- x[20:40,batch=='B']+0.7
+d <- ssv_data(x,y,batch,assay='log_expression')
+plans <- ssv_splits(d,n=1,split_combination=c(50,100),
+                   batch_time=TRUE,early_batch_id='A',batch_balance=TRUE)
+```
+
+At 50%, both source groups contribute to training and testing. At 100%, the
+training set uses group A and testing uses group B. These are source-composition
+settings, not measurements of batch-effect magnitude. Source balancing does not
+balance the outcome classes.
+
+```{r fit}
+fit <- ml_sum(n=1,data=d,ml=c('knn','svm'),split_combination=c(50,100),
+              normalization_methods=c('non','qn'),predefined_splits=plans,
+              collect_predictions=TRUE)
+ssv_results(fit,summarize=TRUE)
+```
+
+```{r curves, fig.width=7, fig.height=3.5}
+result_plot2(fit)
+```
+
+Use more repetitions for real analysis. The one-repeat example has no SD bars.
+Save `plans` and `fit` with `saveRDS`; `fit$splits` records every sample's role and
+`fit$predictions` contains the requested held-out predictions. Error proportions
+are unfolded by default. The `folded=TRUE` option is for historical reproduction.
+
+For genuine counts, declare `assay='counts'` and select count-branch methods such as
+`TMM` or `QN.frozen`. Standard TMM estimates separate pool factors for training and
+testing. TMM.frozen retains test-pool recentering and is not a strict single-sample
+map. Continuous qn and count QN.frozen instead use a training quantile target.
+
+Without saved plans, `ml_sum` uses the original RNG-coupled sampler. With saved
+plans, comparisons share identical samples. Original classifier defaults remain
+unchanged; `knn_repeats=2`, `knn_tune_length=5` and `tmm_reference='first'` expose
+the controlled alternatives. See the README and installed validation notes for
+the precise compatibility repairs and limits of the original inner validation.

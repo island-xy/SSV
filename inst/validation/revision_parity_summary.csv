@@ -1,0 +1,4 @@
+analysis,configurations,max_error_difference,changed_predictions,max_score_difference,prediction_events
+TB251,24,0,0,0,1440
+TCGA_KIRC_KIRP_miRNA,24,0,0,0,10932
+Yokoi_s1,24,0,0,0,28020

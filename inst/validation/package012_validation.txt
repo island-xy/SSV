@@ -1,0 +1,142 @@
+SSV 0.1.2: local-data validation
+
+Completed 2,637 paired configurations across 66 task/scenario inputs, covering
+all 39 primary tasks. These are not 66 independent datasets: several inputs reuse
+cohorts, outcomes or panels. Every configuration matched the final original helper
+on external error and all 1,191,869 sample predictions. The largest score difference
+was 8.88e-15, consistent with floating-point rounding.
+
+The planned grid contains 2,532 configurations: one repeat, six classifiers and
+the five original source fractions wherever feasible. Application has no feasible
+100% binary-training split; future-year BRCA uses its actual held-out-year plan.
+All inputs use the non-normalized branch. Four inputs additionally use every
+assay-compatible normalization: TB251, kidney miRNA, Yokoi_s1 and Renwick counts.
+Another 105 completed configurations from the initial wider normalization queue
+are retained. This verifies all six classifiers across the runnable inputs, without
+claiming that every normalization was rerun on every cohort.
+
+Each comparison uses identical expression, labels, source groups, feature panels,
+outer partitions and model seeds in the package and standalone helper. Saved
+original plans are reused where available; otherwise the adapter records a fresh
+or reconstructed plan. Training-only zero-variance filtering is enabled in both
+arms, and missing measurements use training medians where necessary. The adapter
+repairs only the original optional PAM annotation-error reporter. No original
+data, source file or baseline result is overwritten.
+
+Comparison with historical results
+
+There are 2,511 matched historical method/setting cells
+from 61 task/scenario inputs. The median absolute
+difference between the package's single repeat and the archived repeated mean is
+1.25 percentage points;
+83.1% lie within the observed historical
+single-run range. That range is not a confidence interval for the historical mean.
+These cell-level summaries are descriptive and weight the available method cells.
+
+For 58 tasks with 50%, 90% and 100% available, no-normalization
+curves average the same available classifiers in both versions. Across those tasks,
+the mean-error correlation is 0.984 and the 50%-100%
+deterioration correlation is 0.914. Among the
+40 historical changes larger than 2 pp in magnitude,
+40 retain their direction. These related tasks are not
+independent observations; no significance test is inferred from these correlations.
+
+Exact agreement with every old curve is not the package's regression target.
+The repaired DeepCC archive used fixed k=5, lambda.min, PAM threshold zero,
+randomForest and fixed XGBoost settings. TB251, PDAC, LIONHEART, Renwick counts,
+Rectal response and GeneLLM used separate inner-fold preprocessing/tuning engines. Colon's recovered
+partitions belong to the RF extension, not the older five-model analysis. Some
+other historical partitions were not retained. The historical comparison tables
+identify these distinctions. BRCA's future-year package plan is matched to archived
+year 2014, not to the reused 100% reference curve. The exact paired final-helper
+test is therefore the test for a packaging regression; historical curves assess
+broader agreement with explicit protocol differences.
+
+Historical split files for TB251, PDAC and LIONHEART were compared separately with
+the fresh balanced replay. Their source groups can have different retained sizes;
+the comparison is in package012_archived_split_comparison.csv. For example, the
+LIONHEART 100% PAM error is 66.7% here and 66.1% in historical repeat 1, although
+the historical 20-repeat mean is 34.0%. Test IDs match, but training size and the
+fitting engine differ. This illustrates why a single run can deviate substantially
+from a repeated mean without a package regression. The initial adapter label that
+called all such historical assignments unavailable was corrected in the registry;
+its original text is retained as plan_origin_recorded.
+
+An additional 12 KNN/PAM configurations directly reuse the saved historical 90%
+and 100% partitions and reconstruct the original outer feature panels for these
+three tasks. All 4,234 predictions match the final helper exactly.
+Against the older nested engine, error differences range from
+-2.70 to +6.67 pp.
+These remaining differences cannot be attributed to different outer partitions.
+They concern the documented fitting protocols and random seeds; they are not
+packaging regressions. The saved-partition replay is additional to the 66-input grid.
+
+Warnings and additional checks
+
+85 configurations recorded model warnings. LASSO warnings concerned late
+lambda-path convergence; increasing maxit from 100,000 to 1,000,000 removed those
+warnings without changing the selected predictions. SVM warnings concerned
+features becoming constant inside validation folds. Directly fitting its single
+default parameter setting produced the same external predictions without those
+warnings. Both package and helper warnings are preserved in the CSV records.
+
+For 34 Random Forest configurations, caret warned about constant features inside
+validation folds. Reconstructing those exact folds reproduced the warnings and
+confirmed finite training/validation scaling: caret replaces zero scale factors by
+one. External scores were finite, and the original paired model comparisons were
+exact. No additional RF model fits or changes to defaults were needed for this
+diagnostic; it does not establish that sparse-feature tuning is statistically stable.
+
+Another 6 LASSO configuration(s) warn about fewer than eight samples of a
+class inside validation folds. Refitting with retained fold assignments
+reproduced the predictions and confirmed limited class support. The warning
+remains a data limitation; changing iterations cannot remove it.
+- PDAC at 90%: smallest class 11 in outer training, 7 in an inner training fold
+- Rectal_GSE87211_107_20 at 100%: smallest class 10 in outer training, 6 in an inner training fold
+- Rectal_GSE87211_107_20 at 50%: smallest class 10 in outer training, 7 in an inner training fold
+- Rectal_GSE87211_107_20 at 70%: smallest class 10 in outer training, 7 in an inner training fold
+- Rectal_GSE87211_107_20 at 80%: smallest class 10 in outer training, 6 in an inner training fold
+- Rectal_GSE87211_107_20 at 90%: smallest class 7 in outer training, 4 in an inner training fold.
+
+
+All metadata-based configurations reverse metadata rows before calling ssv_batch,
+then verify sample-ID alignment and retained construction settings. A separate
+real-data control-feature example clusters 93 user-supplied Yokoi features using
+k-means. At 50%, 90% and 100%, all six classifiers reproduce the helper exactly:
+18 configurations and 7,134 sample predictions. This tests the API,
+not the biological validity of those controls. Inferred groups are source proxies.
+
+The installed example runs from a temporary directory in R --vanilla, using the
+metadata and control-feature APIs without loading the original project. R CMD check
+has 111 passing assertions and zero errors, warnings or notes. Parsed-expression
+checks preserve 45 existing computational functions; two interface functions only
+retain source-construction provenance. The new public function is ssv_batch.
+
+Coverage limits
+
+Eight uploaded report-only scenarios lack complete scenario-specific local inputs
+and source/split crosswalks. The same Afour and DIAMOND cohorts are tested under
+their documented runnable alternatives where available. Five additional raw-data
+sets cannot support the requested SSV experiment from the supplied information:
+GSE59856 lacks a supported source grouping; chondrosarcoma lacks an established
+binary-task/source design; ovarian qPCR lacks a supported source grouping; cfMethylSeq
+lacks a sample/source crosswalk; COMPLETEseq's pilot/discovery source is perfectly
+confounded with outcome, making binary training at 100% infeasible. No source
+groups or negative controls were invented to manufacture these experiments.
+
+Files
+
+package012_validation_summary.csv: per-input paired comparisons.
+package012_task_registry.csv: assay, sample counts, plans and input provenance.
+package012_historical_task_summary.csv: differences from archived repeated means.
+package012_historical_protocol_summary.csv: comparison by archived fitting protocol.
+package012_archived_split_comparison.csv: saved historical partitions and first-repeat predictions.
+package012_saved_partition_replay.csv: direct KNN/PAM replay on those saved partitions.
+package012_scenario_coverage.csv: mapping of all 81 inventory scenarios.
+package012_unfitted_inputs.csv: reasons for the five additional exclusions.
+package012_control_validation.csv: real control-feature grouping validation.
+package012_warning_sensitivity.csv: warning checks and prediction differences.
+package012_code_equivalence.csv: comparison with 0.1.1 computational expressions.
+
+The analysis directory also supplies full per-configuration predictions/checkpoints,
+historical curve figures, installation/check logs and a clean-session record.

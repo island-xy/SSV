@@ -1,0 +1,22 @@
+Package: SSV
+Type: Package
+Title: Source-Aware Split-Sample Validation of Molecular Classifiers
+Version: 0.1.2
+Authors@R: person("Unassigned", role = c("aut", "cre"), email = "unassigned@example.invalid")
+Description: Split-sample validation with controlled source composition in training
+    and test sets. Provides count and continuous-expression normalization, six
+    classifiers, repeated-run summaries and error-curve plots.
+License: file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: methods, stats, utils
+Suggests: caret, DESeq2, edgeR, e1071, ggplot2, glmnet, pamr,
+        preprocessCore, ranger, vsn, xgboost, testthat (>= 3.0.0),
+        knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+Packaged: 2026-11-23 07:41:31 UTC; yingxiang
+Author: Unassigned [aut, cre]
+Maintainer: Unassigned <unassigned@example.invalid>
